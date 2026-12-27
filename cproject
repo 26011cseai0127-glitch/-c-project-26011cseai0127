@@ -1,0 +1,84 @@
+#include <stdio.h>
+
+struct Address {
+    char street[50];
+    char city[30];
+    int pin;
+};
+
+struct Contact {
+    char name[50];
+    char phone[15];
+    char email[50];
+    struct Address address;
+};
+
+int main() {
+    struct Contact c[100];
+    int n, i;
+    FILE *fp;
+
+    printf("====================================\n");
+    printf("       WELCOME TO THE PROJECT\n");
+    printf("   CONTACT EXPORT TO ADDRESS BOOK\n");
+    printf("====================================\n");
+
+    printf("\nProject Description:\n");
+    printf("This project stores contact details\n");
+    printf("and exports them into a text file.\n");
+
+    printf("\nEnter number of contacts: ");
+    scanf("%d", &n);
+
+    for(i = 0; i < n; i++) {
+        printf("\nEnter details of Contact %d\n", i + 1);
+
+        printf("Name: ");
+        scanf(" %[^\n]", c[i].name);
+
+        printf("Phone: ");
+        scanf("%s", c[i].phone);
+
+        printf("Email: ");
+        scanf("%s", c[i].email);
+
+        printf("Street: ");
+        scanf(" %[^\n]", c[i].address.street);
+
+        printf("City: ");
+        scanf(" %[^\n]", c[i].address.city);
+
+        printf("PIN Code: ");
+        scanf("%d", &c[i].address.pin);
+    }
+
+    fp = fopen("AddressBook.txt", "w");
+
+    if(fp == NULL) {
+        printf("\nError opening file!");
+        return 1;
+    }
+
+    fprintf(fp, "========== ADDRESS BOOK ==========\n");
+
+    for(i = 0; i < n; i++) {
+        fprintf(fp, "\nContact %d\n", i + 1);
+        fprintf(fp, "Name   : %s\n", c[i].name);
+        fprintf(fp, "Phone  : %s\n", c[i].phone);
+        fprintf(fp, "Email  : %s\n", c[i].email);
+        fprintf(fp, "Street : %s\n", c[i].address.street);
+        fprintf(fp, "City   : %s\n", c[i].address.city);
+        fprintf(fp, "PIN    : %d\n", c[i].address.pin);
+        fprintf(fp, "----------------------------------\n");
+    }
+
+    fclose(fp);
+
+    printf("\nContacts exported successfully!");
+    printf("\nFile created: AddressBook.txt");
+
+    printf("\n\nThank you for using our project!");
+    printf("\n====================================\n");
+
+    return 0;
+}
